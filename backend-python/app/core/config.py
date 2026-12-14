@@ -33,6 +33,7 @@ class Settings(BaseSettings):
     redis_port: int = Field(6379, alias="REDIS_PORT")
     redis_password: str = Field("", alias="REDIS_PASSWORD")
     redis_database: int = Field(0, alias="REDIS_DATABASE")
+    use_fake_redis: bool = Field(False, alias="USE_FAKE_REDIS")
 
     tavily_api_key: str = Field("", alias="TAVILY_API_KEY")
     tavily_base_url: str = Field("https://api.tavily.com", alias="TAVILY_BASE_URL")

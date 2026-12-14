@@ -163,6 +163,22 @@ cd ../frontend
 npm run build
 ```
 
+## EvalScope 标准化评测接入
+
+项目内置 `backend-python/evals/evalscope_bridge.py`，将内部研究评测集（如 `evals/datasets/mvp_v1_6questions.json`）与 `MetricResult` 指标体系桥接到 ModelScope EvalScope：
+
+- **数据集格式转换**：导出为 EvalScope `general_qa` 标准 JSONL：
+  ```bash
+  cd backend-python
+  python -m evals.evalscope_bridge --export-only
+  ```
+- **生成配置并执行 EvalScope 评测**（需先 `pip install evalscope`）：
+  ```bash
+  cd backend-python
+  python -m evals.evalscope_bridge --model mimo-v2.6-pro --api-url https://api.xiaomimimo.com/v1 --run-evalscope
+  ```
+- **单元测试**：`pytest tests/test_evalscope_bridge.py -v`
+
 ## 文档
 
 - [后端开发与配置](backend-python/README.md)

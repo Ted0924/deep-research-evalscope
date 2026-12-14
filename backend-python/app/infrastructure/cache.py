@@ -252,7 +252,12 @@ cache_util: CacheUtil | None = None
 def init_cache() -> CacheUtil:
     global redis_client, cache_util
     settings = get_settings()
-    redis_client = redis.from_url(settings.redis_url(), decode_responses=False)
+    if settings.use_fake_redis:
+        import fakeredis.aioredis as fake_redis
+
+        redis_client = fake_redis.FakeRedis(decode_responses=False)
+    else:
+        redis_client = redis.from_url(settings.redis_url(), decode_responses=False)
     cache_util = CacheUtil(redis_client)
     return cache_util
 
