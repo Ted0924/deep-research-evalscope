@@ -1,5 +1,10 @@
 # Deep Research 深度研究
 
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
+![AgentScope](https://img.shields.io/badge/AgentScope-2.0-1D4ED8)
+![EvalScope](https://img.shields.io/badge/EvalScope-Standardized_Eval-10B981)
+![Tests](https://img.shields.io/badge/Pytest-173_Passed-22C55E)
+
 基于 FastAPI、AgentScope 2.x 和 React 的多智能体深度研究平台。系统覆盖需求澄清、研究方向确认、并行资料检索、三层上下文管理、跨章节 Agent 协作和 Markdown 报告生成，并通过 SSE 实时展示执行过程。
 
 ![Deep Research](img.png)
